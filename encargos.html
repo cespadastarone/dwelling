@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestflat - Encargos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="encargos-page">
+  <div class="bg-shape one"></div>
+  <div class="bg-shape two"></div>
+  <div data-ui="sidebar"></div>
+
+  <main>
+    <section class="section clients-section" data-animate>
+      <div class="section-head">
+        <h2>Encargos</h2>
+      </div>
+      <div class="encargos-search">
+        <input type="search" placeholder="Buscar encargo por persona" id="encargo-search" />
+      </div>
+      <div class="clients-list">
+        <div class="client-item">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6"></circle>
+              <path d="M16.5 16.5L21 21"></path>
+            </svg>
+          </div>
+          <div class="client-info">
+            <span class="status-pill status-process">En proceso</span>
+            <p class="client-name">Eva Pérez Jiménez</p>
+            <div class="encargo-meta">
+              <span>Tipo: Piso</span>
+              <span>Ubicación: Salamanca</span>
+              <span>Precio: 1.200.000–1.800.000 €</span>
+              <span>m²: 120–160</span>
+              <span>Hab: 2–3</span>
+              <span>Baños: 2</span>
+              <span>Uso: Residencial</span>
+              <span>Urgencia: Media</span>
+              <span>Financiación: Sí</span>
+            </div>
+            <div class="encargo-tags">
+              <span>Aire acondicionado</span>
+              <span>Terraza</span>
+              <span>Garaje</span>
+            </div>
+          </div>
+          <span class="client-chevron">›</span>
+        </div>
+        <div class="client-item">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3h8l-1 6H9z"></path>
+              <path d="M7 21h10"></path>
+              <path d="M12 9v6"></path>
+            </svg>
+          </div>
+          <div class="client-info">
+            <span class="status-pill status-wait">En espera</span>
+            <p class="client-name">Luis Fernando</p>
+            <div class="encargo-meta">
+              <span>Tipo: Ático</span>
+              <span>Ubicación: Chamberí</span>
+              <span>Precio: 900.000–1.300.000 €</span>
+              <span>m²: 90–120</span>
+              <span>Hab: 2</span>
+              <span>Baños: 2</span>
+              <span>Uso: Inversión</span>
+              <span>Urgencia: Baja</span>
+              <span>Financiación: No</span>
+            </div>
+            <div class="encargo-tags">
+              <span>Balcón</span>
+              <span>Armarios empotrados</span>
+            </div>
+          </div>
+          <span class="client-chevron">›</span>
+        </div>
+        <div class="client-item">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M8 12h8"></path>
+            </svg>
+          </div>
+          <div class="client-info">
+            <span class="status-pill status-negotiation">En negociación</span>
+            <p class="client-name">Manuel Alonso De Toledo Vergara</p>
+            <div class="encargo-meta">
+              <span>Tipo: Piso</span>
+              <span>Ubicación: Retiro</span>
+              <span>Precio: 1.500.000–2.000.000 €</span>
+              <span>m²: 140–180</span>
+              <span>Hab: 3</span>
+              <span>Baños: 2–3</span>
+              <span>Uso: Residencial</span>
+              <span>Urgencia: Alta</span>
+              <span>Financiación: Sí</span>
+            </div>
+            <div class="encargo-tags">
+              <span>Trastero</span>
+              <span>Calefacción</span>
+              <span>Terraza</span>
+            </div>
+          </div>
+          <span class="client-chevron">›</span>
+        </div>
+        <div class="client-item">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+              <path d="M7 7l10 10"></path>
+            </svg>
+          </div>
+          <div class="client-info">
+            <span class="status-pill status-purchase">Proceso de compra</span>
+            <p class="client-name">Carlos Martínez</p>
+            <div class="encargo-meta">
+              <span>Tipo: Dúplex</span>
+              <span>Ubicación: Salamanca</span>
+              <span>Precio: 2.000.000–2.800.000 €</span>
+              <span>m²: 180–220</span>
+              <span>Hab: 3–4</span>
+              <span>Baños: 3</span>
+              <span>Uso: Residencial</span>
+              <span>Urgencia: Alta</span>
+              <span>Financiación: Sí</span>
+            </div>
+            <div class="encargo-tags">
+              <span>Garaje</span>
+              <span>Jardín</span>
+              <span>Piscina</span>
+            </div>
+          </div>
+          <span class="client-chevron">›</span>
+        </div>
+        <div class="client-item">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M8 8l8 8"></path>
+              <path d="M16 8l-8 8"></path>
+            </svg>
+          </div>
+          <div class="client-info">
+            <span class="status-pill status-lost">Perdido</span>
+            <p class="client-name">Sofía Torres</p>
+            <div class="encargo-meta">
+              <span>Tipo: Piso</span>
+              <span>Ubicación: Centro</span>
+              <span>Precio: 700.000–950.000 €</span>
+              <span>m²: 70–95</span>
+              <span>Hab: 1–2</span>
+              <span>Baños: 1</span>
+              <span>Uso: Residencial</span>
+              <span>Urgencia: Media</span>
+              <span>Financiación: No</span>
+            </div>
+            <div class="encargo-tags">
+              <span>Balcón</span>
+              <span>Vivienda accesible</span>
+            </div>
+          </div>
+          <span class="client-chevron">›</span>
+        </div>
+        <div class="client-item">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M12 8v4"></path>
+              <path d="M12 16h0"></path>
+            </svg>
+          </div>
+          <div class="client-info">
+            <span class="status-pill status-inactive">Inactivo</span>
+            <p class="client-name">Sofía Torres</p>
+            <div class="encargo-meta">
+              <span>Tipo: Loft</span>
+              <span>Ubicación: Chamartín</span>
+              <span>Precio: 850.000–1.100.000 €</span>
+              <span>m²: 80–110</span>
+              <span>Hab: 1–2</span>
+              <span>Baños: 1</span>
+              <span>Uso: Inversión</span>
+              <span>Urgencia: Baja</span>
+              <span>Financiación: Sí</span>
+            </div>
+            <div class="encargo-tags">
+              <span>Aire acondicionado</span>
+              <span>Armarios empotrados</span>
+            </div>
+          </div>
+          <span class="client-chevron">›</span>
+        </div>
+        <div class="client-item">
+          <div class="client-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12l4 4 10-10"></path>
+            </svg>
+          </div>
+          <div class="client-info">
+            <span class="status-pill status-won">Ha comprado</span>
+            <p class="client-name">Sofía Torres</p>
+            <div class="encargo-meta">
+              <span>Tipo: Piso</span>
+              <span>Ubicación: Salamanca</span>
+              <span>Precio: 1.100.000–1.400.000 €</span>
+              <span>m²: 110–140</span>
+              <span>Hab: 2–3</span>
+              <span>Baños: 2</span>
+              <span>Uso: Residencial</span>
+              <span>Urgencia: Media</span>
+              <span>Financiación: Sí</span>
+            </div>
+            <div class="encargo-tags">
+              <span>Terraza</span>
+              <span>Garaje</span>
+            </div>
+          </div>
+          <span class="client-chevron">›</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="clients-cta encargo-fab" type="button" id="open-encargo-modal" aria-label="Añadir encargo">
+    <span>＋</span>
+    Añadir encargo
+  </button>
+
+  <div class="modal-backdrop" id="encargo-backdrop" hidden></div>
+  <div class="modal encargo-modal" id="encargo-modal" role="dialog" aria-modal="true" aria-labelledby="encargo-title" hidden>
+    <div class="modal-header">
+      <h3 id="encargo-title">Crear nuevo encargo</h3>
+      <button class="modal-close" type="button" id="close-encargo-modal" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <form class="client-form">
+        <div class="form-section">
+          <p class="form-title">Datos personales</p>
+          <div class="form-grid">
+            <input type="text" placeholder="Nombre" />
+            <input type="text" placeholder="Apellidos" />
+            <input type="email" placeholder="Email" />
+            <div class="phone-field">
+              <span class="phone-prefix">+00</span>
+              <input type="tel" placeholder="Teléfono móvil" />
+            </div>
+            <input type="text" placeholder="Nacionalidad" />
+            <input type="text" placeholder="Estado del encargo" />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="form-title">Preferencias</p>
+          <div class="form-grid">
+            <input type="text" placeholder="Tipo de inmueble" />
+            <input type="text" placeholder="Ubicación deseada" />
+            <input type="text" placeholder="Precio mínimo €" />
+            <input type="text" placeholder="Precio máximo €" />
+            <input type="text" placeholder="Tamaño deseado m²" />
+            <input type="text" placeholder="Habitaciones" />
+            <input type="text" placeholder="Baños" />
+            <input type="text" placeholder="Uso previsto" />
+            <input type="text" placeholder="Urgencia para comprar" />
+            <input type="text" placeholder="Interés de financiación" />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="form-title">Características especiales</p>
+          <div class="form-tags">
+            <label><input type="checkbox" /> Aire acondicionado</label>
+            <label><input type="checkbox" /> Calefacción</label>
+            <label><input type="checkbox" /> Armarios empotrados</label>
+            <label><input type="checkbox" /> Terraza</label>
+            <label><input type="checkbox" /> Balcón</label>
+            <label><input type="checkbox" /> Trastero</label>
+            <label><input type="checkbox" /> Garaje</label>
+            <label><input type="checkbox" /> Jardín</label>
+            <label><input type="checkbox" /> Piscina</label>
+            <label><input type="checkbox" /> Vivienda accesible</label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <p class="form-title">Sugerencias de inmuebles</p>
+          <div class="suggestions-tabs">
+            <button class="suggestion-tab is-active" type="button" data-suggestion="suggested">Sugerencias</button>
+            <button class="suggestion-tab" type="button" data-suggestion="assigned">Asignados</button>
+            <button class="suggestion-tab" type="button" data-suggestion="discarded">Descartados</button>
+          </div>
+          <div class="suggestion-panel is-active" data-panel="suggested">
+            <div class="suggestion-list">
+              <div class="suggestion-card">
+                <div class="suggestion-cover warm"></div>
+                <div>
+                  <p class="suggestion-name">Velázquez 40</p>
+                  <p class="suggestion-meta">Salamanca · 150 m² · 3.200.000 €</p>
+                </div>
+              </div>
+              <div class="suggestion-card">
+                <div class="suggestion-cover sand"></div>
+                <div>
+                  <p class="suggestion-name">Génova 12</p>
+                  <p class="suggestion-meta">Chamberí · 85 m² · 2.150.000 €</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="suggestion-panel" data-panel="assigned">
+            <div class="suggestion-list">
+              <div class="suggestion-card">
+                <div class="suggestion-cover ivory"></div>
+                <div>
+                  <p class="suggestion-name">Claudio Coello 88</p>
+                  <p class="suggestion-meta">Salamanca · 120 m² · 2.400.000 €</p>
+                </div>
+              </div>
+              <div class="suggestion-card">
+                <div class="suggestion-cover gold"></div>
+                <div>
+                  <p class="suggestion-name">Serrano 110</p>
+                  <p class="suggestion-meta">Salamanca · 185 m² · 3.600.000 €</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="suggestion-panel" data-panel="discarded">
+            <div class="suggestion-list">
+              <div class="suggestion-card">
+                <div class="suggestion-cover sand"></div>
+                <div>
+                  <p class="suggestion-name">Raimundo 16</p>
+                  <p class="suggestion-meta">Salamanca · 135 m² · 2.950.000 €</p>
+                </div>
+              </div>
+              <div class="suggestion-card">
+                <div class="suggestion-cover warm"></div>
+                <div>
+                  <p class="suggestion-name">Goya 22</p>
+                  <p class="suggestion-meta">Salamanca · 90 m² · 2.150.000 €</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-actions">
+      <button class="primary submit-client" type="button">Crear encargo</button>
+    </div>
+  </div>
+
+  <script src="filter-modal.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    const openEncargo = document.getElementById("open-encargo-modal");
+    const closeEncargo = document.getElementById("close-encargo-modal");
+    const encargoModal = document.getElementById("encargo-modal");
+    const encargoBackdrop = document.getElementById("encargo-backdrop");
+    const encargoSearch = document.getElementById("encargo-search");
+
+    const openEncargoModal = () => {
+      if (!encargoModal || !encargoBackdrop) return;
+      encargoModal.hidden = false;
+      encargoBackdrop.hidden = false;
+      document.body.classList.add("modal-open");
+    };
+
+    const closeEncargoModal = () => {
+      if (!encargoModal || !encargoBackdrop) return;
+      encargoModal.hidden = true;
+      encargoBackdrop.hidden = true;
+      document.body.classList.remove("modal-open");
+    };
+
+    if (openEncargo) openEncargo.addEventListener("click", openEncargoModal);
+    if (closeEncargo) closeEncargo.addEventListener("click", closeEncargoModal);
+    if (encargoBackdrop) encargoBackdrop.addEventListener("click", closeEncargoModal);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeEncargoModal();
+    });
+
+    if (encargoSearch) {
+      encargoSearch.addEventListener("input", (event) => {
+        const query = event.target.value.trim().toLowerCase();
+        document.querySelectorAll(".client-item").forEach((item) => {
+          const name = item.querySelector(".client-name")?.textContent?.toLowerCase() || "";
+          item.classList.toggle("is-hidden", query && !name.includes(query));
+        });
+      });
+    }
+
+    document.querySelectorAll(".suggestion-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.suggestion;
+        document.querySelectorAll(".suggestion-tab").forEach((btn) => {
+          btn.classList.toggle("is-active", btn === tab);
+        });
+        document.querySelectorAll(".suggestion-panel").forEach((panel) => {
+          panel.classList.toggle("is-active", panel.dataset.panel === target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestflat - Todas las propiedades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="properties-page">
+  <div class="bg-shape one"></div>
+  <div class="bg-shape two"></div>
+  <div data-ui="sidebar"></div>
+
+  <main>
+    <section class="section" data-animate>
+      <div class="section-head">
+        <h2>Todas las propiedades</h2>
+        <div class="section-actions">
+          <button class="ghost" type="button" id="open-filters">Filtros</button>
+        </div>
+      </div>
+      <div class="encargos-search" style="margin: 10px 0 24px;">
+        <input type="search" placeholder="Buscar inmueble" id="property-search" />
+      </div>
+      <div class="carousel" id="properties-list">
+        <a class="card-link" href="detalle.html">
+          <article class="card wide" data-lat="40.4269" data-lng="-3.6826" data-title="Velázquez 40">
+            <div class="card-cover warm"></div>
+            <div class="card-body">
+              <h3>Velázquez 40</h3>
+              <p>Barrio de Salamanca · 150 m² · 3.200.000 € · 2 hab · 2 baños</p>
+            </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="card wide" data-lat="40.4385" data-lng="-3.6860" data-title="Serrano 110">
+            <div class="card-cover sand"></div>
+            <div class="card-body">
+              <h3>Serrano 110</h3>
+              <p>Barrio de Salamanca · 185 m² · 3.600.000 € · 3 hab · 2 baños</p>
+            </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="card wide" data-lat="40.4292" data-lng="-3.6925" data-title="Génova 12">
+            <div class="card-cover ivory"></div>
+            <div class="card-body">
+              <h3>Génova 12</h3>
+              <p>Chamberí · 85 m² · 2.150.000 € · 1 hab · 1 baño</p>
+            </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="card wide" data-lat="40.4319" data-lng="-3.6837" data-title="Claudio Coello 88">
+            <div class="card-cover warm"></div>
+            <div class="card-body">
+              <h3>Claudio Coello 88</h3>
+              <p>Barrio de Salamanca · 120 m² · 2.400.000 € · 1 hab · 3 baños</p>
+            </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="card wide" data-lat="40.4257" data-lng="-3.6757" data-title="Goya 22">
+            <div class="card-cover sand"></div>
+            <div class="card-body">
+              <h3>Goya 22</h3>
+              <p>Barrio de Salamanca · 90 m² · 2.150.000 € · 1 hab · 1 baño</p>
+            </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="card wide" data-lat="40.4199" data-lng="-3.6896" data-title="Alcalá 41">
+            <div class="card-cover ivory"></div>
+            <div class="card-body">
+              <h3>Alcalá 41</h3>
+              <p>Barrio de Salamanca · 140 m² · 2.750.000 € · 2 hab · 2 baños</p>
+            </div>
+          </article>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="filter-modal.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    const search = document.getElementById("property-search");
+    const list = document.getElementById("properties-list");
+    if (search && list) {
+      search.addEventListener("input", (event) => {
+        const query = event.target.value.trim().toLowerCase();
+        list.querySelectorAll(".card-link").forEach((link) => {
+          const title = link.querySelector("h3")?.textContent?.toLowerCase() || "";
+          link.classList.toggle("is-hidden", query && !title.includes(query));
+        });
+      });
+    }
+
+    document.getElementById("open-filters")?.addEventListener("click", () => {
+      window.openFilterModal?.();
+    });
+  </script>
+</body>
+</html>

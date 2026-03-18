@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestflat Desktop - Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape one"></div>
+  <div class="bg-shape two"></div>
+  <div data-ui="sidebar"></div>
+
+  <main>
+    <div class="map-panel" aria-hidden="true">
+      <button class="map-close" type="button" id="close-map" aria-label="Cerrar mapa">×</button>
+      <div id="map" aria-label="Mapa de Madrid"></div>
+    </div>
+    <div class="content-stack">
+    <section class="section map-detail" aria-hidden="true">
+      <div class="section-head">
+      </div>
+      <div class="map-detail-card" id="map-detail-card"></div>
+    </section>
+    <section class="hero" data-animate>
+      <div class="hero-bg hero-carousel" aria-hidden="true" id="hero-carousel">
+        <img src="images/madrid-granvia.svg" alt="Madrid, Gran Vía" class="is-active" />
+        <img src="images/madrid-palacio.svg" alt="Madrid, Palacio Real" />
+        <img src="images/madrid-plaza-mayor.svg" alt="Madrid, Plaza Mayor" />
+        <img src="images/madrid-alcala.svg" alt="Madrid, Puerta de Alcalá" />
+      </div>
+      <div class="hero-copy has-carousel">
+        <p class="eyebrow" id="hero-neighborhood">Barrio de Salamanca</p>
+        <h1 id="hero-title">José Ortega y Gasset 75</h1>
+        <p class="lead" id="hero-lead">Apartamento luminoso con terraza interior, muebles de diseño y acabados naturales. Vive la ciudad desde una pausa tranquila.</p>
+        <div class="hero-cta">
+          <a class="primary" href="detalle.html">Ver inmueble</a>
+          <button class="ghost" type="button" id="open-visit-modal">Solicitar visita</button>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <p class="meta-label">Precio</p>
+            <p class="meta-value" id="hero-price">2.000.000 €</p>
+          </div>
+          <div>
+            <p class="meta-label">Habitaciones</p>
+            <p class="meta-value" id="hero-rooms">2 hab</p>
+          </div>
+          <div>
+            <p class="meta-label">Baños</p>
+            <p class="meta-value" id="hero-baths">2 baños</p>
+          </div>
+        </div>
+        <div class="hero-dots" id="hero-dots" aria-label="Carrusel de inmuebles"></div>
+      </div>
+    </section>
+
+<div id="collections"></div>
+
+    <section class="section media-section" data-animate>
+      <div class="section-head">
+        <h2>Videos</h2>
+        <div class="section-actions">
+          <a href="#">Ver todos ></a>
+        </div>
+      </div>
+      <div class="carousel video-carousel" id="videos">
+        <a class="card-link" href="detalle.html">
+          <article class="video-card">
+          <div class="video-cover"></div>
+          <div class="card-body">
+            <h3>Tour Príncipe 8</h3>
+            <p>2:14 · Salamanca</p>
+          </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="video-card">
+          <div class="video-cover alt"></div>
+          <div class="card-body">
+            <h3>Terraza Sur</h3>
+            <p>1:48 · Retiro</p>
+          </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="video-card">
+          <div class="video-cover dark"></div>
+          <div class="card-body">
+            <h3>Loft Luz</h3>
+            <p>2:36 · Chamberí</p>
+          </div>
+          </article>
+        </a>
+        <a class="card-link" href="detalle.html">
+          <article class="video-card">
+          <div class="video-cover gold"></div>
+          <div class="card-body">
+            <h3>Ático Prado</h3>
+            <p>3:01 · Salamanca</p>
+          </div>
+          </article>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" data-animate data-collection="ana">
+      <div class="section-head">
+        <h2>Colección de Ana Perez</h2>
+        <div class="section-actions">
+          <a href="#">Ver todos ></a>
+          <button class="ghost" type="button" data-map-collection="ana">Ver mapa</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="tile" data-lat="40.4375" data-lng="-3.6845" data-title="Raimundo Fernández 8">
+          <div class="tile-cover"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Barrio de Salamanca</p>
+            <h3>Raimundo Fernández 8</h3>
+            <p>Villa Verde · 120 m² · 2.400.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4292" data-lng="-3.6925" data-title="Génova 12">
+          <div class="tile-cover alt"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Chamberí</p>
+            <h3>Génova 12</h3>
+            <p>Loft Luz · 85 m² · 2.150.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4214" data-lng="-3.6768" data-title="O'Donnell 22">
+          <div class="tile-cover dark"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Retiro</p>
+            <h3>O'Donnell 22</h3>
+            <p>Terraza Sur · 120 m² · 2.800.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4385" data-lng="-3.6860" data-title="Serrano 110">
+          <div class="tile-cover gold"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Salamanca</p>
+            <h3>Serrano 110</h3>
+            <p>Ático Prado · 185 m² · 3.600.000 €</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+     <section class="section" data-animate data-collection="paloma">
+      <div class="section-head">
+        <h2>Colección de Paloma Gonzalez</h2>
+        <div class="section-actions">
+          <a href="#">Ver todos ></a>
+          <button class="ghost" type="button" data-map-collection="paloma">Ver mapa</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="tile" data-lat="40.4375" data-lng="-3.6845" data-title="Raimundo Fernández 8">
+          <div class="tile-cover"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Barrio de Salamanca</p>
+            <h3>Raimundo Fernández 8</h3>
+            <p>Villa Verde · 120 m² · 2.400.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4292" data-lng="-3.6925" data-title="Génova 12">
+          <div class="tile-cover alt"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Chamberí</p>
+            <h3>Génova 12</h3>
+            <p>Loft Luz · 85 m² · 2.150.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4214" data-lng="-3.6768" data-title="O'Donnell 22">
+          <div class="tile-cover dark"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Retiro</p>
+            <h3>O'Donnell 22</h3>
+            <p>Terraza Sur · 120 m² · 2.800.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4385" data-lng="-3.6860" data-title="Serrano 110">
+          <div class="tile-cover gold"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Salamanca</p>
+            <h3>Serrano 110</h3>
+            <p>Ático Prado · 185 m² · 3.600.000 €</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+     <section class="section" data-animate data-collection="carmen">
+      <div class="section-head">
+        <h2>Colección de Carmen Estebanez</h2>
+        <div class="section-actions">
+          <a href="#">Ver todos ></a>
+          <button class="ghost" type="button" data-map-collection="carmen">Ver mapa</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="tile" data-lat="40.4375" data-lng="-3.6845" data-title="Raimundo Fernández 8">
+          <div class="tile-cover"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Barrio de Salamanca</p>
+            <h3>Raimundo Fernández 8</h3>
+            <p>Villa Verde · 120 m² · 2.400.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4292" data-lng="-3.6925" data-title="Génova 12">
+          <div class="tile-cover alt"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Chamberí</p>
+            <h3>Génova 12</h3>
+            <p>Loft Luz · 85 m² · 2.150.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4214" data-lng="-3.6768" data-title="O'Donnell 22">
+          <div class="tile-cover dark"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Retiro</p>
+            <h3>O'Donnell 22</h3>
+            <p>Terraza Sur · 120 m² · 2.800.000 €</p>
+          </div>
+        </article>
+        <article class="tile" data-lat="40.4385" data-lng="-3.6860" data-title="Serrano 110">
+          <div class="tile-cover gold"></div>
+          <div class="tile-body">
+            <p class="tile-tag">Salamanca</p>
+            <h3>Serrano 110</h3>
+            <p>Ático Prado · 185 m² · 3.600.000 €</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    </div>
+  </main>
+  <div class="modal-backdrop" id="visit-backdrop" hidden></div>
+  <div class="modal" id="visit-modal" role="dialog" aria-modal="true" aria-labelledby="visit-title" hidden>
+    <div class="modal-header">
+      <button class="modal-back" type="button" id="visit-back" aria-label="Volver">←</button>
+      <h3 id="visit-title">Solicitar visita</h3>
+      <button class="modal-close" type="button" id="close-visit-modal" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="visit-step is-active" data-step="1">
+        <p class="visit-question">¿Cómo prefiere realizar su visita?</p>
+        <div class="visit-illustration" aria-hidden="true"></div>
+        <div class="visit-toggle">
+          <button class="pill-option is-selected" type="button" data-visit-type="presencial">Presencial</button>
+          <button class="pill-option" type="button" data-visit-type="online">Online</button>
+        </div>
+      </div>
+
+      <div class="visit-step" data-step="2">
+        <div class="visit-field">
+          <label for="visit-date">Seleccione un día</label>
+          <input type="date" id="visit-date" />
+        </div>
+        <div class="visit-field">
+          <label>Seleccione una franja horaria</label>
+          <div class="time-slots" id="time-slots"></div>
+        </div>
+        <div class="visit-field">
+          <label for="visit-reason">Motivo de visita</label>
+          <select id="visit-reason">
+            <option value="venta">Venta</option>
+            <option value="mantenimiento">Mantenimiento</option>
+            <option value="videos">Videos</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+        <div class="visit-field" id="visit-client-field" hidden>
+          <label for="visit-client">Cliente</label>
+          <select id="visit-client">
+            <option value="">Selecciona un cliente</option>
+            <option value="carmen">Carmen Estébanez</option>
+            <option value="paloma">Paloma González</option>
+            <option value="ana">Ana Pérez</option>
+          </select>
+        </div>
+        <div class="visit-field" id="visit-other-field" hidden>
+          <label for="visit-other">Motivo (especifica)</label>
+          <textarea id="visit-other" rows="2" placeholder="Describe el motivo de la visita..."></textarea>
+        </div>
+        <div class="visit-field">
+          <label for="visit-note">¿Algo que comentar?</label>
+          <textarea id="visit-note" rows="3" placeholder="Deje su comentario"></textarea>
+        </div>
+      </div>
+
+      <div class="visit-step" data-step="3">
+        <h4 class="visit-success-title">Solicitud de visita enviada con éxito</h4>
+        <p class="visit-success-text">En breve contactaremos contigo para confirmar y cerrar todos los detalles de tu visita.</p>
+        <div class="visit-illustration success" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="primary" type="button" id="visit-next">Solicitar visita</button>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="filter-modal.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="collections.js"></script>
+  <script>
+    const heroItems = [
+      {
+        title: "José Ortega y Gasset 75",
+        neighborhood: "Barrio de Salamanca",
+        lead: "Apartamento luminoso con terraza interior, muebles de diseño y acabados naturales. Vive la ciudad desde una pausa tranquila.",
+        price: "2.000.000 €",
+        rooms: "2 hab",
+        baths: "2 baños",
+        image: "images/madrid-granvia.svg",
+        lat: 40.4264,
+        lng: -3.6829,
+      },
+      {
+        title: "Velázquez 40",
+        neighborhood: "Barrio de Salamanca",
+        lead: "Vistas abiertas, madera noble y cocina integrada para una vida urbana elegante.",
+        price: "1.650.000 €",
+        rooms: "3 hab",
+        baths: "2 baños",
+        image: "images/madrid-palacio.svg",
+        lat: 40.4269,
+        lng: -3.6826,
+      },
+      {
+        title: "Raimundo Fernández 8",
+        neighborhood: "Barrio de Salamanca",
+        lead: "Estilo clásico renovado con techos altos y luz natural todo el día.",
+        price: "1.350.000 €",
+        rooms: "2 hab",
+        baths: "1 baño",
+        image: "images/madrid-plaza-mayor.svg",
+        lat: 40.4375,
+        lng: -3.6845,
+      },
+      {
+        title: "Génova 12",
+        neighborhood: "Chamberí",
+        lead: "Loft contemporáneo con terraza y acabados cálidos, ideal para estancias largas.",
+        price: "1.150.000 €",
+        rooms: "1 hab",
+        baths: "1 baño",
+        image: "images/madrid-alcala.svg",
+        lat: 40.4292,
+        lng: -3.6925,
+      },
+    ];
+
+    const heroTitle = document.getElementById("hero-title");
+    const heroNeighborhood = document.getElementById("hero-neighborhood");
+    const heroLead = document.getElementById("hero-lead");
+    const heroPrice = document.getElementById("hero-price");
+    const heroRooms = document.getElementById("hero-rooms");
+    const heroBaths = document.getElementById("hero-baths");
+    const heroImages = Array.from(document.querySelectorAll("#hero-carousel img"));
+    const heroCopy = document.querySelector(".hero-copy");
+
+    const heroDots = document.getElementById("hero-dots");
+    let heroIndex = 0;
+
+    const renderHeroDots = () => {
+      heroDots.innerHTML = "";
+      heroItems.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.className = "dot" + (i === heroIndex ? " is-active" : "");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Ir al inmueble ${i + 1}`);
+        dot.addEventListener("click", () => {
+          heroIndex = i;
+          updateHero();
+        });
+        heroDots.appendChild(dot);
+      });
+    };
+
+    const updateHero = () => {
+      heroCopy.classList.add("is-fading");
+      setTimeout(() => {
+        const item = heroItems[heroIndex];
+        heroTitle.textContent = item.title;
+        heroNeighborhood.textContent = item.neighborhood;
+        heroLead.textContent = item.lead;
+        heroPrice.textContent = item.price;
+        heroRooms.textContent = item.rooms;
+        heroBaths.textContent = item.baths;
+        heroImages.forEach((img, i) => {
+          img.classList.toggle("is-active", i === heroIndex);
+          if (item.image && i === heroIndex) img.src = item.image;
+        });
+        renderHeroDots();
+        heroCopy.classList.remove("is-fading");
+      }, 220);
+    };
+
+    updateHero();
+
+    setInterval(() => {
+      heroIndex = (heroIndex + 1) % heroItems.length;
+      updateHero();
+    }, 5000);
+
+    document.querySelectorAll(".carousel-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.querySelector(btn.dataset.target);
+        if (!target) return;
+        const delta = target.clientWidth * 0.9;
+        const dir = btn.classList.contains("next") ? 1 : -1;
+        target.scrollBy({ left: delta * dir, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".search").forEach((search) => {
+      const input = search.querySelector("input");
+      if (!input) return;
+      search.addEventListener("click", () => input.focus());
+    });
+
+    const applySearchFilter = (value) => {
+      const query = value.trim().toLowerCase();
+      document.body.classList.toggle("is-searching", query.length > 0);
+      const items = document.querySelectorAll(".card[data-title], .tile[data-title]");
+      items.forEach((item) => {
+        const title = (item.dataset.title || item.querySelector("h3")?.textContent || "").toLowerCase();
+        const match = !query || title.includes(query);
+        item.closest(".card-link")?.classList.toggle("is-hidden", !match);
+        if (item.classList.contains("tile")) {
+          item.classList.toggle("is-hidden", !match);
+        }
+      });
+
+      document.querySelectorAll(".section").forEach((section) => {
+        const hasVisibleCard = section.querySelector(".card-link:not(.is-hidden)");
+        const hasVisibleTile = section.querySelector(".tile:not(.is-hidden)");
+        section.classList.toggle("is-hidden", !hasVisibleCard && !hasVisibleTile && !section.classList.contains("media-section"));
+      });
+    };
+
+    document.querySelectorAll(".search input").forEach((input) => {
+      input.addEventListener("input", (event) => applySearchFilter(event.target.value));
+    });
+
+    const mapToggle = document.querySelector('.nav-item[data-action="map"]');
+    const mapContainer = document.getElementById("map");
+    const mapDetailCard = document.getElementById("map-detail-card");
+    const mapClose = document.getElementById("close-map");
+    let mapInstance = null;
+    let mapMarkers = [];
+
+    const initMap = () => {
+      if (!mapContainer || mapInstance || !window.L) return;
+      mapInstance = L.map(mapContainer, { scrollWheelZoom: false }).setView([40.4168, -3.7038], 12);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap",
+      }).addTo(mapInstance);
+
+      mapMarkers = [];
+      document.querySelectorAll(".card[data-lat][data-lng], .tile[data-lat][data-lng]").forEach((card) => {
+        const lat = parseFloat(card.dataset.lat);
+        const lng = parseFloat(card.dataset.lng);
+        if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+        const title = card.dataset.title || card.querySelector("h3")?.textContent || "Inmueble";
+        const marker = L.marker([lat, lng]).addTo(mapInstance);
+        marker.bindPopup(title);
+        mapMarkers.push(marker);
+      });
+
+      if (mapMarkers.length) {
+        const group = L.featureGroup(mapMarkers);
+        mapInstance.fitBounds(group.getBounds().pad(0.2));
+      }
+    };
+
+    const clearMapMarkers = () => {
+      if (!mapInstance || !mapMarkers.length) return;
+      mapMarkers.forEach((marker) => mapInstance.removeLayer(marker));
+      mapMarkers = [];
+    };
+
+    const addMarkersFromElements = (elements) => {
+      if (!mapInstance) return;
+      clearMapMarkers();
+      elements.forEach((item) => {
+        const lat = parseFloat(item.dataset.lat);
+        const lng = parseFloat(item.dataset.lng);
+        if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+        const title = item.dataset.title || item.querySelector("h3")?.textContent || "Inmueble";
+        const meta = item.querySelector("p")?.textContent || "";
+        const marker = L.marker([lat, lng]).addTo(mapInstance);
+        marker.bindPopup(
+          `
+            <article class="card wide map-mini-card">
+              <div class="card-cover warm"></div>
+              <div class="card-body">
+                <h3>${title}</h3>
+                <p>${meta}</p>
+              </div>
+            </article>
+          `,
+          { closeButton: false, autoClose: false, closeOnClick: false, className: "map-popup" }
+        );
+        mapMarkers.push(marker);
+      });
+      if (mapMarkers.length) {
+        const group = L.featureGroup(mapMarkers);
+        mapInstance.fitBounds(group.getBounds().pad(0.2));
+      }
+      if (mapDetailCard) mapDetailCard.innerHTML = "";
+    };
+
+    const openMapView = () => {
+      document.body.classList.add("map-view");
+      if (mapToggle) mapToggle.setAttribute("aria-pressed", "true");
+      initMap();
+      setTimeout(() => mapInstance && mapInstance.invalidateSize(), 220);
+    };
+
+    const showSingleMap = (item) => {
+      if (!item || !mapInstance) return;
+      clearMapMarkers();
+      const marker = L.marker([item.lat, item.lng]).addTo(mapInstance);
+      marker.bindPopup(
+        `
+          <article class="card wide map-mini-card">
+            <div class="card-cover warm"></div>
+            <div class="card-body">
+              <h3>${item.title}</h3>
+              <p>${item.neighborhood} · ${item.rooms} · ${item.baths} · ${item.price}</p>
+            </div>
+          </article>
+        `,
+        { closeButton: false, autoClose: false, closeOnClick: false, className: "map-popup" }
+      );
+      marker.openPopup();
+      mapMarkers.push(marker);
+      mapInstance.setView([item.lat, item.lng], 14);
+      if (mapDetailCard) {
+        mapDetailCard.innerHTML = `
+          <article class="card wide">
+            <div class="card-cover warm"></div>
+            <div class="card-body">
+              <h3>${item.title}</h3>
+              <p>${item.neighborhood} · ${item.rooms} · ${item.baths} · ${item.price}</p>
+            </div>
+          </article>
+        `;
+      }
+    };
+
+    if (mapToggle) {
+      mapToggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        document.body.classList.remove("map-single");
+        const isActive = document.body.classList.toggle("map-view");
+        mapToggle.setAttribute("aria-pressed", isActive ? "true" : "false");
+        if (isActive) {
+          initMap();
+          if (mapInstance) {
+            const items = document.querySelectorAll(".card[data-lat][data-lng], .tile[data-lat][data-lng]");
+            addMarkersFromElements(Array.from(items));
+          }
+          setTimeout(() => mapInstance && mapInstance.invalidateSize(), 220);
+        }
+      });
+    }
+
+    if (mapClose) {
+      mapClose.addEventListener("click", () => {
+        document.body.classList.remove("map-view");
+        if (mapToggle) mapToggle.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    document.querySelectorAll("[data-map-collection]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const collectionId = button.dataset.mapCollection;
+        const section = document.querySelector(`[data-collection="${collectionId}"]`);
+        if (!section) return;
+        openMapView();
+        if (!mapInstance) return;
+        const items = section.querySelectorAll(".card[data-lat][data-lng], .tile[data-lat][data-lng]");
+        addMarkersFromElements(Array.from(items));
+      });
+    });
+
+    const openVisitModal = document.getElementById("open-visit-modal");
+    const visitModal = document.getElementById("visit-modal");
+    const visitBackdrop = document.getElementById("visit-backdrop");
+    const closeVisitModal = document.getElementById("close-visit-modal");
+    const visitNext = document.getElementById("visit-next");
+    const visitBack = document.getElementById("visit-back");
+    const visitSteps = Array.from(document.querySelectorAll(".visit-step"));
+    const visitTypeButtons = Array.from(document.querySelectorAll("[data-visit-type]"));
+    const visitDate = document.getElementById("visit-date");
+    const timeSlots = document.getElementById("time-slots");
+    const visitReason = document.getElementById("visit-reason");
+    const visitClientField = document.getElementById("visit-client-field");
+    const visitOtherField = document.getElementById("visit-other-field");
+    const visitOther = document.getElementById("visit-other");
+    const visitNote = document.getElementById("visit-note");
+    const visitClient = document.getElementById("visit-client");
+    let currentStep = 1;
+    let selectedSlot = "";
+
+    const openVisit = () => {
+      if (!visitModal || !visitBackdrop) return;
+      visitModal.hidden = false;
+      visitBackdrop.hidden = false;
+      document.body.classList.add("modal-open");
+    };
+
+    const closeVisit = () => {
+      if (!visitModal || !visitBackdrop) return;
+      visitModal.hidden = true;
+      visitBackdrop.hidden = true;
+      document.body.classList.remove("modal-open");
+      currentStep = 1;
+      updateVisitSteps();
+    };
+
+    const formatDate = (date) => date.toISOString().split("T")[0];
+    const addDays = (date, days) => {
+      const next = new Date(date);
+      next.setDate(next.getDate() + days);
+      return next;
+    };
+
+    const initDateBounds = () => {
+      if (!visitDate) return;
+      const today = new Date();
+      visitDate.min = formatDate(today);
+      visitDate.max = formatDate(addDays(today, 30));
+      visitDate.value = formatDate(today);
+    };
+
+    const updateReasonFields = () => {
+      if (!visitReason) return;
+      const value = visitReason.value;
+      if (visitClientField) visitClientField.hidden = value !== "venta";
+      if (visitOtherField) visitOtherField.hidden = value !== "otros";
+      if (visitOther) visitOther.required = value === "otros";
+    };
+
+    const updateVisitSteps = () => {
+      visitSteps.forEach((step) => {
+        step.classList.toggle("is-active", Number(step.dataset.step) === currentStep);
+      });
+      if (visitBack) visitBack.hidden = currentStep === 1;
+      if (visitNext) {
+        visitNext.textContent = currentStep === 3 ? "Volver" : "Solicitar visita";
+      }
+    };
+
+    const buildSlots = () => {
+      if (!timeSlots || !visitDate) return;
+      timeSlots.innerHTML = "";
+      const selectedDate = new Date(visitDate.value + "T00:00:00");
+      const now = new Date();
+      const isToday =
+        selectedDate.getFullYear() === now.getFullYear() &&
+        selectedDate.getMonth() === now.getMonth() &&
+        selectedDate.getDate() === now.getDate();
+      const minTime = new Date(now.getTime() + 30 * 60000);
+
+      for (let hour = 9; hour <= 19; hour++) {
+        for (let min = 0; min < 60; min += 30) {
+          const slot = new Date(selectedDate);
+          slot.setHours(hour, min, 0, 0);
+          const disabled = isToday && slot < minTime;
+          const label = slot.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "time-slot";
+          btn.textContent = label;
+          if (disabled) {
+            btn.disabled = true;
+            btn.classList.add("is-disabled");
+          } else {
+            btn.addEventListener("click", () => {
+              timeSlots.querySelectorAll(".time-slot").forEach((b) => b.classList.remove("is-selected"));
+              btn.classList.add("is-selected");
+              selectedSlot = label;
+              timeSlots.classList.remove("is-error");
+            });
+          }
+          timeSlots.appendChild(btn);
+        }
+      }
+    };
+
+    if (openVisitModal) {
+      openVisitModal.addEventListener("click", () => {
+        initDateBounds();
+        buildSlots();
+        updateReasonFields();
+        updateVisitSteps();
+        openVisit();
+      });
+    }
+    if (closeVisitModal) closeVisitModal.addEventListener("click", closeVisit);
+    if (visitBackdrop) visitBackdrop.addEventListener("click", closeVisit);
+    if (visitDate) visitDate.addEventListener("change", buildSlots);
+    if (visitReason) visitReason.addEventListener("change", updateReasonFields);
+    if (visitClient) visitClient.addEventListener("change", () => visitClient.classList.remove("is-error"));
+    if (visitOther) visitOther.addEventListener("input", () => visitOther.classList.remove("is-error"));
+
+    visitTypeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        visitTypeButtons.forEach((b) => b.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+      });
+    });
+
+    if (visitNext) {
+      visitNext.addEventListener("click", () => {
+        if (currentStep === 1) {
+          currentStep = 2;
+          updateVisitSteps();
+          return;
+        }
+        if (currentStep === 2) {
+          if (!selectedSlot) {
+            timeSlots.classList.add("is-error");
+            return;
+          }
+          if (visitReason?.value === "otros" && visitOther && !visitOther.value.trim()) {
+            visitOther.classList.add("is-error");
+            visitOther.focus();
+            return;
+          }
+          currentStep = 3;
+          updateVisitSteps();
+          return;
+        }
+        closeVisit();
+      });
+    }
+  </script>
+</body>
+</html>

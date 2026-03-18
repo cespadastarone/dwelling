@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bestflat - Visitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape one"></div>
+  <div class="bg-shape two"></div>
+  <div data-ui="sidebar"></div>
+
+  <main>
+    <section class="section" data-animate>
+      <div class="section-head">
+        <h2>Visitas</h2>
+        <div class="calendar-controls">
+          <button class="ghost" type="button" id="prev-month">← Mes anterior</button>
+          <span class="calendar-title" id="calendar-title"></span>
+          <button class="ghost" type="button" id="next-month">Mes siguiente →</button>
+        </div>
+      </div>
+      <div class="calendar" id="calendar">
+        <div class="calendar-week">
+          <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="filter-modal.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    const visits = [
+      { date: "2026-03-18", time: "09:30", inmueble: "Velázquez 40", cliente: "Eva Pérez", objetivo: "Primera visita" },
+      { date: "2026-03-18", time: "12:00", inmueble: "Génova 12", cliente: "Luis Fernando", objetivo: "Negociación" },
+      { date: "2026-03-20", time: "10:00", inmueble: "Serrano 110", cliente: "Manuel A. Vergara", objetivo: "Segunda visita" },
+      { date: "2026-03-22", time: "16:30", inmueble: "Claudio Coello 88", cliente: "Sofía Torres", objetivo: "Cierre" },
+      { date: "2026-03-25", time: "11:00", inmueble: "Raimundo 16", cliente: "Carlos Martínez", objetivo: "Visita inicial" },
+      { date: "2026-04-02", time: "18:00", inmueble: "Goya 22", cliente: "Ana Pérez", objetivo: "Revisión" }
+    ];
+
+    const calendarTitle = document.getElementById("calendar-title");
+    const calendarGrid = document.getElementById("calendar-grid");
+    const prevBtn = document.getElementById("prev-month");
+    const nextBtn = document.getElementById("next-month");
+
+    let current = new Date();
+    current.setDate(1);
+
+    const formatMonth = (date) =>
+      date.toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+
+    const renderCalendar = () => {
+      if (!calendarGrid || !calendarTitle) return;
+      calendarTitle.textContent = formatMonth(current);
+      calendarGrid.innerHTML = "";
+
+      const year = current.getFullYear();
+      const month = current.getMonth();
+      const firstDay = new Date(year, month, 1);
+      const startDay = (firstDay.getDay() + 6) % 7; // lunes=0
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < startDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "calendar-day is-empty";
+        calendarGrid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const dayEl = document.createElement("div");
+        dayEl.className = "calendar-day";
+        dayEl.innerHTML = `<div class="calendar-date">${day}</div>`;
+
+        const slots = visits.filter((v) => v.date === dateStr);
+        if (slots.length) {
+          const slotList = document.createElement("div");
+          slotList.className = "visit-slots";
+          slots.forEach((slot) => {
+            const slotEl = document.createElement("div");
+            slotEl.className = "visit-slot";
+            slotEl.innerHTML = `
+              <div class="visit-time">${slot.time}</div>
+              <div class="visit-info">
+                <p>${slot.inmueble}</p>
+                <p>${slot.cliente} · ${slot.objetivo}</p>
+              </div>
+            `;
+            slotList.appendChild(slotEl);
+          });
+          dayEl.appendChild(slotList);
+        }
+
+        calendarGrid.appendChild(dayEl);
+      }
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      current.setMonth(current.getMonth() - 1);
+      renderCalendar();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      current.setMonth(current.getMonth() + 1);
+      renderCalendar();
+    });
+
+    renderCalendar();
+  </script>
+</body>
+</html>

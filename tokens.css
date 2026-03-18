@@ -1,0 +1,26 @@
+:root {
+  --bg: #f4efe9;
+  --ink: #1d1b16;
+  --muted: #6f675c;
+  --accent: #caa472;
+  --accent-2: #8e6e4a;
+  --card: #ffffff;
+  --shadow: 0 24px 60px rgba(24, 18, 10, 0.12);
+  --radius: 18px;
+
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 18px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 60px;
+
+  --font-serif: "Libre Bodoni", serif;
+  --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+}
